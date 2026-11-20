@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
   <defs>
-    <linearGradient id="close-shortcuts-key" x1="7" y1="8" x2="29" y2="28" gradientUnits="userSpaceOnUse">
+    <linearGradient id="dsh-close-shortcuts-action" x1="6.5" y1="6" x2="22.5" y2="22" gradientUnits="userSpaceOnUse">
       <stop stop-color="#6FB2EE"/>
-      <stop offset="1" stop-color="#3E58D6"/>
+      <stop offset="1" stop-color="#4A65E8"/>
     </linearGradient>
-    <mask id="close-shortcuts-window" maskUnits="userSpaceOnUse" x="7" y="8" width="22" height="22">
-      <rect x="7" y="8" width="22" height="22" fill="white"/>
-      <path d="M17 12H13A2 2 0 0 0 11 14V21.5A2 2 0 0 0 13 23.5H22.5A2 2 0 0 0 24.5 21.5V19
-               M20.5 12L25 16.5M25 12L20.5 16.5"
-            stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <mask id="dsh-close-shortcuts-keyboard" maskUnits="userSpaceOnUse" x="14.5" y="23" width="16" height="9">
+      <rect x="14.5" y="23" width="16" height="9" fill="white"/>
+      <path d="M18.5 26H19M22.25 26H22.75M26 26H26.5M19.75 29H25.25"
+            stroke="black" stroke-width="1.5" stroke-linecap="round"/>
     </mask>
   </defs>
-  <g mask="url(#close-shortcuts-window)">
-    <rect x="7" y="11" width="22" height="19" rx="5" fill="#7CB7FF" fill-opacity="0.55"/>
-    <rect x="7" y="8" width="22" height="20" rx="5" fill="url(#close-shortcuts-key)"/>
-  </g>
+  <path d="M14 7.5H10A2.5 2.5 0 0 0 7.5 10V18A2.5 2.5 0 0 0 10 20.5H19A2.5 2.5 0 0 0 21.5 18V15.5
+           M17.5 7.5L22 12M22 7.5L17.5 12"
+        stroke="url(#dsh-close-shortcuts-action)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="14.5" y="23" width="16" height="9" rx="2.75" fill="#679EFE"
+        mask="url(#dsh-close-shortcuts-keyboard)"/>
 </svg>

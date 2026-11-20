@@ -12,7 +12,8 @@
   </defs>
   <path d="M14 7.5H10A2.5 2.5 0 0 0 7.5 10V18A2.5 2.5 0 0 0 10 20.5H19A2.5 2.5 0 0 0 21.5 18V15.5
            M17.5 7.5L22 12M22 7.5L17.5 12"
-        stroke="url(#dsh-close-shortcuts-action)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        transform="translate(-0.75 -1)" stroke="url(#dsh-close-shortcuts-action)"
+        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="14.5" y="23" width="16" height="9" rx="2.75" fill="#679EFE"
-        mask="url(#dsh-close-shortcuts-keyboard)"/>
+        transform="translate(1.5 -1)" mask="url(#dsh-close-shortcuts-keyboard)"/>
 </svg>

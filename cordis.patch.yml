@@ -1,0 +1,5 @@
+# Activates the bundle. The Host half is inert; the Client half ships through
+# package.json `dsh.client` and rewrites the `page.close` fallback.
+- insert:
+    - id: dsh-close-shortcuts
+      name: 'dsh-close-shortcuts'

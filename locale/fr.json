@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Raccourcis de fermeture séparés",
+    "description": "Mod+W ne ferme que la page ciblée de la barre latérale droite ; fermer la fenêtre passe à Mod+Shift+W. L’élément du menu Fichier ferme toujours la fenêtre lorsqu’aucune page n’a le focus."
+  }
+}

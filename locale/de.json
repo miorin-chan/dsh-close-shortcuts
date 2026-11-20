@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Getrennte Schließen-Tastenkürzel",
+    "description": "Mod+W schließt nur die fokussierte Seite der rechten Seitenleiste; das Fenster schließt jetzt Mod+Shift+W. Der Eintrag im Datei-Menü schließt das Fenster weiterhin, wenn keine Seite fokussiert ist."
+  }
+}

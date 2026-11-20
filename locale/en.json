@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Split close shortcuts",
+    "description": "Keeps Mod+W on the focused right-sidebar page and moves closing the Desktop window to Mod+Shift+W. The File menu item still closes the window when no page is focused."
+  }
+}

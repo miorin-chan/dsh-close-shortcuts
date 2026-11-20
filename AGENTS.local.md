@@ -1,10 +1,12 @@
 # AGENTS.local
 
-本文件补充 [通用规则](AGENTS.md)。项目专属规则在其适用范围内优先。
+本文件补充 [通用规则](AGENTS.md)。
+项目专属规则在其适用范围内优先。
 
 ## 范围与项目文档
 
-将 DSH Desktop 的 `page.close` 与窗口关闭分配给两个独立快捷键。本项目保持独立安装和启停。
+将 DSH Desktop 的 `page.close` 与窗口关闭分配给两个独立快捷键。
+本项目保持独立安装和启停。
 
 [README.md](README.md) 为英文用户说明，[README.zh.md](README.zh.md) 为中文版本。
 [项目文档索引](docs/README.md) 指向行为说明、维护约束和验证入口。
@@ -13,16 +15,22 @@
 
 ## 结构
 
-- `client.js` 是浏览器半：手写的 module-loader 产物，不经过构建。修改前先读它顶部的机制说明。
+- `client.js` 是浏览器半：手写的 module-loader 产物，不经过构建。
+  修改前先读它顶部的机制说明。
 - `index.js` 是 Host 半，保持无副作用，只用于让 bundle 行被加载。
-- `test/client.test.mjs` 用假的 `ctx` 固定三件事：`window.close` 的默认键位、`page.close` 守卫的四种出口（无页面、可关闭页面、弹窗、菜单），以及重新注册与卸载时的包装/还原。
+- `test/client.test.mjs` 用假的 `ctx` 固定三件事：`window.close` 的默认键位、`page.close` 守卫的四种出口（无页面、
+  可关闭页面、弹窗、菜单），以及重新注册与卸载时的包装/还原。
 - `locale/*.json` 存放 Plugin Manager 的本地化元数据。
 
 ## 实现
 
-- 守卫不能重新判断「页面能不能关」，也不得读取右栏内部状态：它只在一段键盘关闭的 `run()` 里把 `shortcuts.closeWindow()` 变成空操作，页面能否关闭、弹窗优先级、过期目标全部交给原解析器。
-- 所有对 DSH 内部结构的访问都要 fail-safe：取不到 `ctx.shortcuts.registry.commands` 或命令对象时，不做包装，保持 DSH 原行为，不要猜侧栏状态。
-- DSH 升级后先重跑 `node --test`，再在真实界面确认 Mod+W / Mod+Shift+W 两个方向。若 `page.close` 名称变化，守卫会失效但不报错；发现失效时同步更新 README 的限制段。
+- 守卫不能重新判断「页面能不能关」，也不得读取右栏内部状态：
+  它只在一段键盘关闭的 `run()` 里把 `shortcuts.closeWindow()` 变成空操作，页面能否关闭、
+  弹窗优先级、过期目标全部交给原解析器。
+- 所有对 DSH 内部结构的访问都要 fail-safe：取不到 `ctx.shortcuts.registry.commands` 或命令对象时，不做包装，
+  保持 DSH 原行为，不要猜侧栏状态。
+- DSH 升级后先重跑 `node --test`，再在真实界面确认 Mod+W / Mod+Shift+W 两个方向。
+  若 `page.close` 名称变化，守卫会失效但不报错；发现失效时同步更新 README 的限制段。
 
 将注册与清理放在 `apply` 的 `ctx.effect` 或 `ctx.on` 中，保持 factory 无副作用。
 在客户端入口头部记录对 DSH 内部结构的依赖和退化行为。
@@ -33,6 +41,8 @@
 
 - 在项目根运行 `node --test` 和 `node --check client.js && node --check index.js`。
 - 在默认工作区根运行 `node tools/new-dsh-plugin/cli.mjs --check plugins/dsh-close-shortcuts`。
-- 安装、卸载及实机验证使用一次性 profile。报告区分夹具测试和实机观察。
-- 用 `docs/scripts/reflow md <path>` 重排修改过的英文 Markdown。命令需要 Python 3.11 或更新版本。
+- 安装、卸载及实机验证使用一次性 profile。
+  报告区分夹具测试和实机观察。
+- 用 `docs/scripts/reflow md <path>` 重排修改过的英文 Markdown。
+  命令需要 Python 3.11 或更新版本。
 - 在项目根运行 `prek install`，之后提交时会自动重排暂存的 Markdown。

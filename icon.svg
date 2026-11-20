@@ -1,20 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
   <defs>
-    <linearGradient id="close-shortcuts-window" x1="14" y1="15" x2="30" y2="29" gradientUnits="userSpaceOnUse">
+    <linearGradient id="close-shortcuts-key" x1="7" y1="8" x2="29" y2="28" gradientUnits="userSpaceOnUse">
       <stop stop-color="#6FB2EE"/>
       <stop offset="1" stop-color="#3E58D6"/>
     </linearGradient>
-    <mask id="close-shortcuts-page-cutout" maskUnits="userSpaceOnUse" x="6" y="7" width="15" height="13">
-      <rect x="6" y="7" width="15" height="13" fill="white"/>
-      <rect x="12" y="13" width="20" height="18" rx="5.5" fill="black"/>
-    </mask>
-    <mask id="close-shortcuts-mark" maskUnits="userSpaceOnUse" x="14" y="15" width="16" height="14">
-      <rect x="14" y="15" width="16" height="14" fill="white"/>
-      <path d="M19.2 19.2L24.8 24.8M24.8 19.2L19.2 24.8" stroke="black" stroke-width="2.2" stroke-linecap="round"/>
+    <mask id="close-shortcuts-window" maskUnits="userSpaceOnUse" x="7" y="8" width="22" height="22">
+      <rect x="7" y="8" width="22" height="22" fill="white"/>
+      <path d="M17 12H13A2 2 0 0 0 11 14V21.5A2 2 0 0 0 13 23.5H22.5A2 2 0 0 0 24.5 21.5V19
+               M20.5 12L25 16.5M25 12L20.5 16.5"
+            stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </mask>
   </defs>
-  <rect x="6" y="7" width="15" height="13" rx="3.5" fill="#7CB7FF" fill-opacity="0.55"
-        mask="url(#close-shortcuts-page-cutout)"/>
-  <rect x="14" y="15" width="16" height="14" rx="3.5" fill="url(#close-shortcuts-window)"
-        mask="url(#close-shortcuts-mark)"/>
+  <g mask="url(#close-shortcuts-window)">
+    <rect x="7" y="11" width="22" height="19" rx="5" fill="#7CB7FF" fill-opacity="0.55"/>
+    <rect x="7" y="8" width="22" height="20" rx="5" fill="url(#close-shortcuts-key)"/>
+  </g>
 </svg>

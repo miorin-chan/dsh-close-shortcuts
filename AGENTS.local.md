@@ -17,12 +17,15 @@
 
 ## 结构
 
+`npm run build:tools` 从 `scripts/` 下的 `.mts` 生成同路径 `.mjs`，Git 跟踪 TypeScript 源码。
+Node.js 22.18 或更新版本直接运行 `.test.mts`。
+
 - [浏览器源码](src/client/index.ts) 构建为 `client.js`。
   修改前先读源码顶部的机制说明。
 - [Host 源码](src/host/index.ts) 构建为 `index.js`，保持无副作用，只用于让 bundle 行被加载。
-- Git 忽略 [构建脚本](scripts/build.mjs) 生成的 JavaScript 文件，npm 打包时包含这些文件。
+- Git 忽略 [构建脚本](scripts/build.mts) 生成的 JavaScript 文件，npm 打包时包含这些文件。
   DSH 类型依赖用 `import type` 引入。
-- `test/client.test.mjs` 用假的 `ctx` 固定三件事：`window.close` 的默认键位、`page.close` 守卫的四种出口（无页面、
+- `test/client.test.mts` 用假的 `ctx` 固定三件事：`window.close` 的默认键位、`page.close` 守卫的四种出口（无页面、
   可关闭页面、弹窗、菜单），以及重新注册与卸载时的包装/还原。
 - `locale/*.json` 存放 Plugin Manager 的本地化元数据。
 

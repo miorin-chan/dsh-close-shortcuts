@@ -23,6 +23,7 @@ DSH 0.2.2 把 `page.close` 一条命令绑在 Mod+W 上：右侧栏某页面有�
 
 ## 安装
 
+在源码检出目录运行 `npm ci` 安装开发依赖并构建插件。
 把这个目录作为本地 bundle 安装：**Plugins** > **Add plugin**，或由助手执行 `install_bundle`。
 安装后 **Plugins** 中显示为 **Split close shortcuts** / **拆分关闭快捷键**。
 

@@ -17,9 +17,11 @@
 
 ## 结构
 
-- `client.js` 是浏览器半：手写的 module-loader 产物，不经过构建。
-  修改前先读它顶部的机制说明。
-- `index.js` 是 Host 半，保持无副作用，只用于让 bundle 行被加载。
+- [浏览器源码](src/client/index.ts) 构建为 [client.js](client.js)。
+  修改前先读源码顶部的机制说明。
+- [Host 源码](src/host/index.ts) 构建为 [index.js](index.js)，保持无副作用，只用于让 bundle 行被加载。
+- JavaScript 产物入库，由 [构建脚本](scripts/build.mjs) 生成。
+  DSH 类型依赖用 `import type` 引入。
 - `test/client.test.mjs` 用假的 `ctx` 固定三件事：`window.close` 的默认键位、`page.close` 守卫的四种出口（无页面、
   可关闭页面、弹窗、菜单），以及重新注册与卸载时的包装/还原。
 - `locale/*.json` 存放 Plugin Manager 的本地化元数据。
@@ -46,7 +48,7 @@
   弹窗优先级、过期目标全部交给原解析器。
 - 所有对 DSH 内部结构的访问都要 fail-safe：取不到 `ctx.shortcuts.registry.commands` 或命令对象时，不做包装，
   保持 DSH 原行为，不要猜侧栏状态。
-- DSH 升级后先重跑 `node --test`，再在真实界面确认 Mod+W / Mod+Shift+W 两个方向。
+- DSH 升级后先更新类型依赖并运行 `npm run check`，再在真实界面确认 Mod+W / Mod+Shift+W 两个方向。
   若 `page.close` 名称变化，守卫会失效但不报错；发现失效时同步更新 README 的限制段。
 
 将注册与清理放在 `apply` 的 `ctx.effect` 或 `ctx.on` 中，保持 factory 无副作用。
@@ -56,7 +58,11 @@
 
 主版本升级由用户决定，常规迭代沿用当前主版本。
 
-- 在项目根运行 `node --test` 和 `node --check client.js && node --check index.js`。
+- 在项目根用 `npm install` 或 `pnpm install` 安装开发依赖并构建。
+  改动源码后用 `npm run build` 更新产物，用 `npm test` 重新构建并测试。
+- 在 DSH shell 运行 `npm run check`，依次核对产物、运行测试、检查类型并核对当前 DSH 的类型包版本。
+  升级 DSH 后先执行 `node scripts/sync-types.mjs` 查看新的固定版本。
+- 用 `node --check client.js && node --check index.js` 验证语法，用 `npm pack --dry-run --json` 核对发布文件。
 - 在默认工作区根运行 `node tools/new-dsh-plugin/cli.mjs --check plugins/dsh-close-shortcuts`。
 - 安装、卸载及实机验证使用一次性 profile。
   报告区分夹具测试和实机观察。

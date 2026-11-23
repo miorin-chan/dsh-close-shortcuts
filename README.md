@@ -24,6 +24,7 @@ This plugin keeps Mod+W on the page and moves the window close to its own comman
 
 ## Install
 
+Run `npm ci` in the source checkout to install the development dependencies and build the plugin.
 Install this directory as a local bundle: **Plugins** > **Add plugin**,
 or let the agent run `install_bundle` on this directory.
 The plugin appears in **Plugins** as **Split close shortcuts** / **拆分关闭快捷键**.

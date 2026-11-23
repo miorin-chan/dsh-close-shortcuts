@@ -2,4 +2,4 @@
 # package.json `dsh.client` and rewrites the `page.close` fallback.
 - insert:
     - id: dsh-close-shortcuts
-      name: 'dsh-close-shortcuts'
+      name: '@miorin/dsh-close-shortcuts'

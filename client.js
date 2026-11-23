@@ -20,7 +20,7 @@
  */
 
 window.__ModuleLoader__.load({
-  id: 'dsh-close-shortcuts',
+  id: '@miorin/dsh-close-shortcuts',
   factory() {
     const NS = 'dsh-close-shortcuts'
     const PAGE_CLOSE = 'page.close'

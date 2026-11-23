@@ -12,7 +12,7 @@ globalThis.window = {
 }
 await import('../client.js')
 
-assert.equal(registration.id, 'dsh-close-shortcuts')
+assert.equal(registration.id, '@miorin/dsh-close-shortcuts')
 const plugin = registration.factory()
 
 /**

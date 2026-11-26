@@ -194,3 +194,21 @@ test('restores the owner resolver and the close call when the plugin unloads', (
   pageClose.resolve({ modal: null, target: null }).run()
   assert.equal(closeWindowCalls.length, 1, 'the unguarded fallback closes the window again')
 })
+
+test('warns once and fails open without throwing when private registry.commands is unavailable', () => {
+  const { ctx, pageClose, closeWindowCalls, notifyCatalog } = harness()
+  delete ctx.shortcuts.registry
+  const warnings: unknown[][] = []
+  const origWarn = console.warn
+  console.warn = (...args: unknown[]) => { warnings.push(args) }
+  try {
+    plugin.apply(ctx)
+    notifyCatalog()
+    assert.equal(warnings.length, 1)
+    assert.match(String(warnings[0][0]), /registry\.commands/)
+    pageClose.resolve({ modal: null, target: null }).run()
+    assert.equal(closeWindowCalls.length, 1)
+  } finally {
+    console.warn = origWarn
+  }
+})

@@ -43,8 +43,9 @@ The plugin appears in **Plugins** as **Split close shortcuts** / **拆分关闭�
   so the plugin wraps the live `page.close` command (`ctx.shortcuts.registry.commands`)
   and answers `shortcuts.closeWindow()` with a no-op while a keyboard close runs.
   The wrapper is re-applied when the catalog changes and removed on unload.
-  A future DSH release that renames the command or reshapes the resolver can silently disable the guard;
-  the plugin then fails safe (Mod+W closes nothing rather than closing the window).
+  A future DSH release that removes `registry.commands`, renames the command, reshapes the resolver,
+  or makes `page.close` asynchronous can disable the guard; the plugin then fails open (Mod+W falls back
+  to DSH's native window-close behavior) and logs a console warning when the private registry is missing.
 - The File menu item is owned by the Desktop shell, not by this plugin.
   An explicit menu click still closes the window when no page is focused.
 - While a dialog is open, Mod+Shift+W is left unhandled on purpose, so the window is not closed underneath the dialog.

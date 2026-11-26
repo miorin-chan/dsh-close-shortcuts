@@ -40,7 +40,8 @@ DSH 0.2.2 把 `page.close` 一条命令绑在 Mod+W 上：右侧栏某页面有�
   所以插件包装运行中的 `page.close` 命令（`ctx.shortcuts.registry.commands`），
   并在键盘触发的关闭执行期间让 `shortcuts.closeWindow()` 返回空操作。
   命令目录变化时会重新包装，卸载时还原。
-  将来 DSH 若更改该命令名或解析器形状，守卫会静默失效；失效时是安全的一侧（Mod+W 什么都不关，而不是关窗）。
+  将来 DSH 若移除 `registry.commands`、更改命令名、改变解析器形状或把 `page.close` 改为异步，守卫可能会失效；
+  此时插件会按 fail-open 退回 DSH 原生关窗行为，并在私有注册表缺失时输出一次控制台告警。
 - File 菜单项属于 Desktop 外壳，不由本插件控制：鼠标点击菜单项在没有页面聚焦时仍会关窗。
 - 弹窗打开时 Mod+Shift+W 故意不处理，避免在弹窗之下关掉窗口。
 - 右侧栏没有焦点时，Mod+W 被消费但什么都不关；只有 Mod+Shift+W 关窗。

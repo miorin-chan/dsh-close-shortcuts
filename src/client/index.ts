@@ -117,15 +117,26 @@ export function apply(ctx: Context): void {
 
   /** Page-close command → its installed wrapper, so unload restores the owner's resolver. */
   const guards = new Map<ShortcutCommand, { original: Resolver; guard: Resolver }>()
+  let warnedMissingGuard = false
+
+  const warnMissingGuard = () => {
+    if (warnedMissingGuard) return
+    warnedMissingGuard = true
+    console.warn(`${NS}: private shortcuts.registry.commands is unavailable; Mod+W window-close guard is inactive`)
+  }
 
   const installGuard = () => {
     let commands
     try {
       commands = (shortcuts as Shortcuts & ShortcutRegistryAccess).registry?.commands
-    } catch (error) {
+    } catch {
+      warnMissingGuard()
       return
     }
-    if (!(commands instanceof Map)) return
+    if (!(commands instanceof Map)) {
+      warnMissingGuard()
+      return
+    }
     const pageClose = commands.get(PAGE_CLOSE)
     if (pageClose === undefined || typeof pageClose.resolve !== 'function') return
     // Drop wrappers whose command object the owner has already replaced.

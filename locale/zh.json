@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "拆分关闭快捷键",
-    "description": "Mod+W 只关闭当前聚焦的右侧栏页面，窗口关闭改由 Mod+Shift+W 触发；File 菜单项在没有聚焦页面时仍会关闭窗口。"
+    "description": "Mod+W 只关闭当前聚焦的右侧栏页面，窗口关闭改由 Mod+Shift+W 触发；File 菜单项在没有聚焦页面时仍会关闭窗口。",
+    "detail": "docs/DETAIL.zh.md"
   }
 }

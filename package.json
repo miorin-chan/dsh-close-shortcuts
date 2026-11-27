@@ -23,6 +23,8 @@
     "AGENTS.local.md",
     "DESIGN.md",
     "docs/README.md",
+    "docs/DETAIL.md",
+    "docs/DETAIL.zh.md",
     "src",
     "scripts",
     "tsconfig.json",

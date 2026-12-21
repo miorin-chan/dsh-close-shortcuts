@@ -13,8 +13,7 @@ and `Mod+Shift+W` (`window.close`) closes the window (`Mod` is Command on macOS 
 | `Mod+W`, dialog open | closes dialog | closes dialog |
 | File › Close Page or Window | unchanged | unchanged |
 
-Requires DeepSeek Harness Desktop `0.2.2-rc.3` or newer (no effect in browser tabs,
-where the browser handles `Cmd/Ctrl+W` first).
+Requires DeepSeek Harness Desktop (no effect in browser tabs, where the browser handles `Cmd/Ctrl+W` first).
 Rebind either command in **Settings → Shortcuts**.
 Run `pnpm install` in this directory and select it in **Plugins → Add plugin** (or via `install_bundle`);
 disable in **Plugins** to unload cleanly.

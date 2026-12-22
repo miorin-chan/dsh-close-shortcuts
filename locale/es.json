@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Atajos de cierre separados",
-    "description": "Mod+W cierra solo la página enfocada de la barra lateral derecha; cerrar la ventana pasa a Mod+Shift+W. El elemento del menú Archivo sigue cerrando la ventana cuando no hay ninguna página enfocada."
+    "description": "Mod+W cierra solo la página enfocada de la barra lateral derecha. La ventana de escritorio se cierra con Mod+Shift+W."
   }
 }

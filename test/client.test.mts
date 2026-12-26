@@ -1,19 +1,10 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { createObservableSource, createTestContext, loadClientBundle } from '@miorin/dsh-plugin-test-kit'
 
-/** Capture the module registration the browser module loader would receive. */
-let registration
-globalThis.window = {
-  __ModuleLoader__: {
-    load(entry) {
-      registration = entry
-    },
-  },
-}
-await import('../client.js')
-
-assert.equal(registration.id, '@miorin/dsh-close-shortcuts')
-const plugin = registration.factory()
+const { plugin } = loadClientBundle(new URL('../client.js', import.meta.url), {
+  expectedId: '@miorin/dsh-close-shortcuts',
+})
 
 /**
  * Build the smallest faithful Client context around one `page.close` command.
@@ -28,19 +19,11 @@ function harness({ runtime = 'desktop' } = {}) {
   const registered = []
   const closeWindowCalls = []
   const pageCloseRuns = []
-  const catalogListeners = new Set()
-  let catalog = [{ id: 'page.close' }]
-  const disposers = []
+  const catalog = createObservableSource([{ id: 'page.close' }])
 
   const shortcuts = {
     runtime,
-    catalog: {
-      getSnapshot: () => catalog,
-      subscribe(listener) {
-        catalogListeners.add(listener)
-        return () => catalogListeners.delete(listener)
-      },
-    },
+    catalog,
     register(command) {
       registered.push(command)
       return () => {
@@ -68,19 +51,8 @@ function harness({ runtime = 'desktop' } = {}) {
   }
   commands.set('page.close', pageClose)
 
-  const ctx = {
-    locale: {
-      register() { return () => {} },
-      bind() { return key => key },
-      subscribe() { return () => {} },
-    },
-    shortcuts,
-    effect(callback) {
-      const dispose = callback()
-      if (typeof dispose === 'function') disposers.push(dispose)
-      return dispose
-    },
-  }
+  const ctx = createTestContext()
+  ctx.setService('shortcuts', shortcuts)
 
   return {
     ctx,
@@ -90,10 +62,11 @@ function harness({ runtime = 'desktop' } = {}) {
     pageCloseRuns,
     pageClose,
     notifyCatalog() {
-      for (const listener of [...catalogListeners]) listener()
+      catalog.set([{ id: 'page.close' }])
     },
     disposeAll() {
-      for (const dispose of disposers.reverse()) dispose()
+      ctx.disposeSync()
+      ctx.assertClean([catalog])
     },
   }
 }

@@ -3,14 +3,14 @@
   "owner": "@miorin/dsh-close-shortcuts",
   "flags": {
     "workflowImpact": {
-      "en": "Mod+W closes only the focused right-sidebar page. Closing the desktop window moves to Mod+Shift+W.",
-      "zh": "Mod+W 只关闭当前聚焦的右侧栏页面，关闭桌面版窗口改用 Mod+Shift+W。",
-      "ja": "Mod+W はフォーカス中の右サイドバーのページだけを閉じます。デスクトップ版のウィンドウは Mod+Shift+W で閉じます。",
-      "de": "Mod+W schließt nur die fokussierte Seite der rechten Seitenleiste. Das Desktop-Fenster wird mit Mod+Shift+W geschlossen.",
-      "es": "Mod+W cierra solo la página enfocada de la barra lateral derecha. La ventana de escritorio se cierra con Mod+Shift+W.",
-      "fr": "Mod+W ne ferme que la page active de la barre latérale droite. La fenêtre de l’application se ferme avec Mod+Shift+W.",
-      "pt": "Mod+W fecha apenas a página em foco da barra lateral direita. A janela do aplicativo passa a fechar com Mod+Shift+W.",
-      "ru": "Mod+W закрывает только страницу правой боковой панели, которая находится в фокусе. Окно приложения закрывается по Mod+Shift+W."
+      "en": "Mod+W no longer closes the desktop window. Use Mod+Shift+W instead.",
+      "zh": "Mod+W 不再关闭桌面版窗口，改用 Mod+Shift+W。",
+      "ja": "Mod+W ではデスクトップ版のウィンドウが閉じなくなります。代わりに Mod+Shift+W を使います。",
+      "de": "Mod+W schließt das Desktop-Fenster nicht mehr. Verwenden Sie stattdessen Mod+Shift+W.",
+      "es": "Mod+W ya no cierra la ventana de escritorio. Use Mod+Shift+W en su lugar.",
+      "fr": "Mod+W ne ferme plus la fenêtre de l’application. Utilisez Mod+Shift+W à la place.",
+      "pt": "Mod+W não fecha mais a janela do aplicativo. Use Mod+Shift+W.",
+      "ru": "Mod+W больше не закрывает окно приложения. Используйте Mod+Shift+W."
     }
   },
   "items": [

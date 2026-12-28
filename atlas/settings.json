@@ -2,7 +2,7 @@
   "version": 1,
   "owner": "@miorin/dsh-close-shortcuts",
   "flags": {
-    "significantWorkflowChange": {
+    "workflowImpact": {
       "en": "Mod+W closes only the focused right-sidebar page. Closing the desktop window moves to Mod+Shift+W.",
       "zh": "Mod+W 只关闭当前聚焦的右侧栏页面，关闭桌面版窗口改用 Mod+Shift+W。",
       "ja": "Mod+W はフォーカス中の右サイドバーのページだけを閉じます。デスクトップ版のウィンドウは Mod+Shift+W で閉じます。",

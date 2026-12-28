@@ -23,6 +23,7 @@ import type { Context } from '@deepseek-ai/cordis'
 import type {} from '@deepseek-ai/dsh-client-locale/client'
 import type { ShortcutBinding, ShortcutCommand, ShortcutCommandId, Shortcuts } from '@deepseek-ai/dsh-client-shortcuts/client'
 import type {} from '@deepseek-ai/dsh-client-ui-slots'
+import { crossPlatformDefaults, registerShortcutWithFallback } from '@miorin/dsh-global-overlay/shortcuts'
 
 const NS = 'dsh-close-shortcuts'
 const PAGE_CLOSE = 'page.close' as ShortcutCommandId
@@ -58,34 +59,28 @@ export function apply(ctx: Context): void {
 
   const t = ctx.locale.bind(NS)
 
-  ctx.effect(() => {
-    try {
-      return ctx.shortcuts.register({
-        id: WINDOW_CLOSE,
-        label: () => t('closeWindow'),
-        aliases: ['close window', 'window'],
-        defaults: {
-          'desktop:macos': WINDOW_CLOSE_BINDING,
-          'desktop:windows': WINDOW_CLOSE_BINDING,
-          'desktop:linux': WINDOW_CLOSE_BINDING,
-        },
-        regions: ['page', 'editable', 'terminal'],
-        modals: [],
-        resolve: context => {
-          // An open dialog owns input; Escape dismisses it.
-          if (context.modal !== null) return { status: 'pass' }
-          return { status: 'handled', run: () => {
-            void Promise.resolve(ctx.shortcuts.closeWindow()).catch(error => {
-              console.error(`${NS}: window close failed`, error)
-            })
-          } }
-        },
-      })
-    } catch (error) {
+  ctx.effect(() => registerShortcutWithFallback(ctx.shortcuts, {
+    id: WINDOW_CLOSE,
+    label: () => t('closeWindow'),
+    aliases: ['close window', 'window'],
+    defaults: crossPlatformDefaults(WINDOW_CLOSE_BINDING, { web: false }),
+    regions: ['page', 'editable', 'terminal'],
+    modals: [],
+    resolve: context => {
+      // An open dialog owns input; Escape dismisses it.
+      if (context.modal !== null) return { status: 'pass' }
+      return { status: 'handled', run: () => {
+        void Promise.resolve(ctx.shortcuts.closeWindow()).catch(error => {
+          console.error(`${NS}: window close failed`, error)
+        })
+      } }
+    },
+  }, {
+    fallbackUnbound: false,
+    onError: error => {
       console.error(`${NS}: window.close was not registered`, error)
-      return []
-    }
-  }, `${NS}: window close command`)
+    },
+  }), `${NS}: window close command`)
 
   const shortcuts = ctx.shortcuts
 

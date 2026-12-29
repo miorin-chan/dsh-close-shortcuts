@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Split close shortcuts",
-    "description": "Mod+W closes only the focused right-sidebar page. Closing the desktop window moves to Mod+Shift+W.",
+    "description": "On macOS Desktop, ⌘W closes only the focused right-sidebar page. Closing the window moves to ⌘⇧W.",
     "detail": "docs/DETAIL.md"
   }
 }

@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Raccourcis de fermeture séparés",
-    "description": "Mod+W ne ferme que la page active de la barre latérale droite. La fenêtre de l’application se ferme avec Mod+Shift+W."
+    "description": "Sur macOS, ⌘W ne ferme que la page active de la barre latérale droite. La fenêtre se ferme avec ⌘⇧W."
   }
 }

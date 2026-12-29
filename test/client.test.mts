@@ -11,10 +11,10 @@ const { plugin } = loadClientBundle(new URL('../client.js', import.meta.url), {
  *
  * The fake owner resolver mirrors DSH's: a dialog closes the dialog, a focused
  * sidebar page closes that page, and anything else falls back to the window.
- * @param options - runtime to advertise.
+ * @param options - runtime and platform to advertise.
  * @returns the context, registered commands, and observation helpers.
  */
-function harness({ runtime = 'desktop' } = {}) {
+function harness({ runtime = 'desktop', platform = 'macos' } = {}) {
   const commands = new Map()
   const registered = []
   const closeWindowCalls = []
@@ -23,6 +23,7 @@ function harness({ runtime = 'desktop' } = {}) {
 
   const shortcuts = {
     runtime,
+    platform,
     catalog,
     register(command) {
       registered.push(command)
@@ -71,13 +72,15 @@ function harness({ runtime = 'desktop' } = {}) {
   }
 }
 
-test('registers window.close on Mod+Shift+W for the Desktop shell', () => {
+test('registers window.close on ⌘⇧W for macOS Desktop', () => {
   const { ctx, registered, closeWindowCalls } = harness()
   plugin.apply(ctx)
 
   const command = registered.find(entry => entry.id === 'window.close')
   assert.ok(command, 'window.close is registered')
   assert.deepEqual(command.defaults['desktop:macos'], { code: 'KeyW', modifiers: ['primary', 'shift'] })
+  assert.equal(command.defaults['desktop:windows'], undefined, 'Windows Desktop keeps its own bindings')
+  assert.equal(command.defaults['desktop:linux'], undefined, 'Linux Desktop keeps its own bindings')
   assert.equal(command.defaults['web:macos'], undefined, 'the browser page keeps its own bindings')
 
   const resolution = command.resolve({ modal: null })
@@ -93,6 +96,16 @@ test('leaves the browser runtime untouched', () => {
   plugin.apply(ctx)
   assert.equal(registered.length, 0)
   assert.equal(pageClose.resolve, original)
+})
+
+test('leaves non-macOS Desktop platforms untouched', () => {
+  for (const platform of ['windows', 'linux']) {
+    const { ctx, registered, pageClose } = harness({ runtime: 'desktop', platform })
+    const original = pageClose.resolve
+    plugin.apply(ctx)
+    assert.equal(registered.length, 0, `${platform} registers no commands`)
+    assert.equal(pageClose.resolve, original, `${platform} leaves page.close unwrapped`)
+  }
 })
 
 test('keeps closing a focused sidebar page with Mod+W', () => {

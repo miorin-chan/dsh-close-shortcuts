@@ -5,8 +5,8 @@ Bundle-specific rules for `@miorin/dsh-close-shortcuts`, supplementing the enclo
 
 ## Scope
 
-This bundle assigns the DSH Desktop `page.close` command and window closing to two separate shortcuts,
-by wrapping the `page.close` resolver.
+This bundle assigns the macOS DSH Desktop `page.close` command and window closing
+to two separate shortcuts, by wrapping the `page.close` resolver.
 [docs/README.md](docs/README.md) records the guard’s limits and unload behavior.
 
 ## Documentation and locales
@@ -33,6 +33,6 @@ by wrapping the `page.close` resolver.
 ## Build, check, and format
 
 - After a DSH upgrade, run `node scripts/sync-types.mjs` to repin the type packages
-  and then `npm run check`; confirm Mod+W and Mod+Shift+W in the running UI.
+  and then `npm run check`; confirm ⌘W and ⌘⇧W in the running macOS Desktop UI.
   If `page.close` is renamed, the guard stops working without an error; update the limits section
   of the README when that happens.

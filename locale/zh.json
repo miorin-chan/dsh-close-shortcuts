@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "拆分关闭快捷键",
-    "description": "Mod+W 只关闭当前聚焦的右侧栏页面，关闭桌面版窗口改用 Mod+Shift+W。",
+    "description": "在 macOS 桌面版中，⌘W 只关闭当前聚焦的右侧栏页面，关闭窗口改用 ⌘⇧W。",
     "detail": "docs/DETAIL.zh.md"
   }
 }

@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Atalhos de fechamento separados",
-    "description": "Mod+W fecha apenas a página em foco da barra lateral direita. A janela do aplicativo passa a fechar com Mod+Shift+W."
+    "description": "No aplicativo para macOS, ⌘W fecha apenas a página em foco da barra lateral direita. A janela passa a fechar com ⌘⇧W."
   }
 }

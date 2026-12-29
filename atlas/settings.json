@@ -2,15 +2,16 @@
   "version": 1,
   "owner": "@miorin/dsh-close-shortcuts",
   "flags": {
+    "platforms": ["macos"],
     "workflowImpact": {
-      "en": "Mod+W no longer closes the desktop window. Use Mod+Shift+W instead.",
-      "zh": "Mod+W 不再关闭桌面版窗口，改用 Mod+Shift+W。",
-      "ja": "Mod+W ではデスクトップ版のウィンドウが閉じなくなります。代わりに Mod+Shift+W を使います。",
-      "de": "Mod+W schließt das Desktop-Fenster nicht mehr. Verwenden Sie stattdessen Mod+Shift+W.",
-      "es": "Mod+W ya no cierra la ventana de escritorio. Use Mod+Shift+W en su lugar.",
-      "fr": "Mod+W ne ferme plus la fenêtre de l’application. Utilisez Mod+Shift+W à la place.",
-      "pt": "Mod+W não fecha mais a janela do aplicativo. Use Mod+Shift+W.",
-      "ru": "Mod+W больше не закрывает окно приложения. Используйте Mod+Shift+W."
+      "en": "On macOS Desktop, ⌘W no longer closes the window. Use ⌘⇧W instead.",
+      "zh": "在 macOS 桌面版中，⌘W 不再关闭窗口，改用 ⌘⇧W。",
+      "ja": "macOS デスクトップ版では、⌘W でウィンドウが閉じなくなります。代わりに ⌘⇧W を使います。",
+      "de": "Unter macOS schließt ⌘W das Anwendungsfenster nicht mehr. Verwenden Sie stattdessen ⌘⇧W.",
+      "es": "En la aplicación de macOS, ⌘W ya no cierra la ventana. Use ⌘⇧W en su lugar.",
+      "fr": "Sur macOS, ⌘W ne ferme plus la fenêtre de l’application. Utilisez ⌘⇧W à la place.",
+      "pt": "No aplicativo para macOS, ⌘W não fecha mais a janela. Use ⌘⇧W.",
+      "ru": "В приложении для macOS ⌘W больше не закрывает окно. Используйте ⌘⇧W."
     }
   },
   "items": [

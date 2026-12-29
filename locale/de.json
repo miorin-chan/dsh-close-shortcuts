@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Getrennte Schließen-Tastenkürzel",
-    "description": "Mod+W schließt nur die fokussierte Seite der rechten Seitenleiste. Das Desktop-Fenster wird mit Mod+Shift+W geschlossen."
+    "description": "Unter macOS schließt ⌘W nur die fokussierte Seite der rechten Seitenleiste. Das Fenster wird mit ⌘⇧W geschlossen."
   }
 }

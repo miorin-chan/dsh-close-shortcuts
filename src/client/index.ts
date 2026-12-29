@@ -1,11 +1,11 @@
 /**
  * Browser half of `dsh-close-shortcuts`.
  *
- * DeepSeek Harness 0.2.2 binds one command, `page.close`, to Mod+W and gives it
- * two jobs: close the focused right-sidebar page, and — when no sidebar page
- * owns focus — close the Desktop window. This module keeps the page-close job
- * on Mod+W and moves the window close to its own `window.close` command on
- * Mod+Shift+W (Ctrl+Shift+W off macOS).
+ * On macOS Desktop, DeepSeek Harness binds one command, `page.close`, to ⌘W
+ * and gives it two jobs: close the focused right-sidebar page, and — when no
+ * sidebar page owns focus — close the Desktop window. This module keeps the
+ * page-close job on ⌘W and moves window closing to its own `window.close`
+ * command on ⌘⇧W, leaving non-macOS and Web runtimes untouched.
  *
  * Harness has no public seam for rewriting another plugin's command, so the
  * `page.close` resolver is wrapped in place: the original resolver still makes
@@ -23,7 +23,7 @@ import type { Context } from '@deepseek-ai/cordis'
 import type {} from '@deepseek-ai/dsh-client-locale/client'
 import type { ShortcutBinding, ShortcutCommand, ShortcutCommandId, Shortcuts } from '@deepseek-ai/dsh-client-shortcuts/client'
 import type {} from '@deepseek-ai/dsh-client-ui-slots'
-import { crossPlatformDefaults, registerShortcutWithFallback } from '@miorin/dsh-global-overlay/shortcuts'
+import { registerShortcutWithFallback } from '@miorin/dsh-global-overlay/shortcuts'
 
 const NS = 'dsh-close-shortcuts'
 const PAGE_CLOSE = 'page.close' as ShortcutCommandId
@@ -54,8 +54,8 @@ export const inject = ['shortcuts', 'locale']
 
 export function apply(ctx: Context): void {
   ctx.effect(() => ctx.locale.register(NS, LABELS), `${NS}: locale`)
-  // The window belongs to the Desktop shell; a browser page keeps its own bindings.
-  if (ctx.shortcuts.runtime !== 'desktop') return
+  // Only the macOS Desktop shell shares ⌘W between sidebar pages and the window.
+  if (ctx.shortcuts.runtime !== 'desktop' || ctx.shortcuts.platform !== 'macos') return
 
   const t = ctx.locale.bind(NS)
 
@@ -63,7 +63,7 @@ export function apply(ctx: Context): void {
     id: WINDOW_CLOSE,
     label: () => t('closeWindow'),
     aliases: ['close window', 'window'],
-    defaults: crossPlatformDefaults(WINDOW_CLOSE_BINDING, { web: false }),
+    defaults: { 'desktop:macos': WINDOW_CLOSE_BINDING },
     regions: ['page', 'editable', 'terminal'],
     modals: [],
     resolve: context => {
@@ -117,7 +117,7 @@ export function apply(ctx: Context): void {
   const warnMissingGuard = () => {
     if (warnedMissingGuard) return
     warnedMissingGuard = true
-    console.warn(`${NS}: private shortcuts.registry.commands is unavailable; Mod+W window-close guard is inactive`)
+    console.warn(`${NS}: private shortcuts.registry.commands is unavailable; ⌘W window-close guard is inactive`)
   }
 
   const installGuard = () => {

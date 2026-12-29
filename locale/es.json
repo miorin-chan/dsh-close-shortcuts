@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Atajos de cierre separados",
-    "description": "Mod+W cierra solo la página enfocada de la barra lateral derecha. La ventana de escritorio se cierra con Mod+Shift+W."
+    "description": "En la aplicación de macOS, ⌘W cierra solo la página enfocada de la barra lateral derecha. La ventana se cierra con ⌘⇧W."
   }
 }

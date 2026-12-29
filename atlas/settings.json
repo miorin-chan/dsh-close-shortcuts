@@ -18,7 +18,7 @@
     {
       "id": "enabled",
       "control": "switch",
-      "group": "@miorin/dsh-atlas-profile#layout",
+      "group": "@miorin/dsh-atlas-profile#shortcuts",
       "title": {
         "de": "Getrennte Schließen-Tastenkürzel",
         "en": "Split close shortcuts",

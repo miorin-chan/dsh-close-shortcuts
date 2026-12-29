@@ -1,1 +1,1 @@
-<!-- A keyboard shortcut has nothing to show in a picture. Add the guide link once this repository is public. -->
+[查看使用指南](https://github.com/miorin-chan/dsh-close-shortcuts/blob/main/README.zh.md)

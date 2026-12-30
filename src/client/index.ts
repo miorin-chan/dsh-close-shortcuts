@@ -50,9 +50,10 @@ declare module '@deepseek-ai/dsh-client-ui-slots' {
 type ShortcutRegistryAccess = { registry?: { commands?: Map<ShortcutCommandId, ShortcutCommand> } }
 type Resolver = ShortcutCommand['resolve']
 
-export const inject = ['shortcuts', 'locale']
+export const inject = ['shortcuts', 'locale'] satisfies (keyof Context)[]
+type PluginContext = Pick<Context, (typeof inject)[number] | 'effect'>
 
-export function apply(ctx: Context): void {
+export function apply(ctx: PluginContext): void {
   ctx.effect(() => ctx.locale.register(NS, LABELS), `${NS}: locale`)
   // Only the macOS Desktop shell shares ⌘W between sidebar pages and the window.
   if (ctx.shortcuts.runtime !== 'desktop' || ctx.shortcuts.platform !== 'macos') return

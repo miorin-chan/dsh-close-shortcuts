@@ -1,6 +1,6 @@
 {
   "name": "@miorin/dsh-close-shortcuts",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "license": "MIT",
   "description": "On macOS Desktop, keeps Command+W on the focused right-sidebar page and moves closing the window to Command+Shift+W.",
   "keywords": [

@@ -33,6 +33,6 @@ to two separate shortcuts, by wrapping the `page.close` resolver.
 ## Build, check, and format
 
 - After a DSH upgrade, run `node scripts/sync-types.mjs` to repin the type packages
-  and then `npm run check`; confirm ⌘W and ⌘⇧W in the running macOS Desktop UI.
+  and then `pnpm run check`; confirm ⌘W and ⌘⇧W in the running macOS Desktop UI.
   If `page.close` is renamed, the guard stops working without an error; update the limits section
   of the README when that happens.
